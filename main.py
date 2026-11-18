@@ -114,7 +114,7 @@ def home():
 
 
 # employees
-@app.route("/employees/", methods=["GET"])
+@app.route("/employees", methods=["GET"])
 def get_employees():
     employees = Employee.query.all()
     return jsonify([employee.to_dict() for employee in employees])
@@ -181,7 +181,7 @@ def delete_employee(employee_id):
 
 
 # customers
-@app.route("/customers/", methods=["GET"])
+@app.route("/customers", methods=["GET"])
 def get_customers():
     customers = Customer.query.all()
     return jsonify([customer.to_dict() for customer in customers])
