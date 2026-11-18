@@ -1,0 +1,18 @@
+[project]
+name = "flask-api"
+version = "0.1.0"
+description = "Flask API"
+requires-python = ">=3.11"
+dependencies = [
+    "flask",
+    "flask-sqlalchemy",
+    "pymysql",
+    "python-dotenv",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

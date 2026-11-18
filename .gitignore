@@ -155,9 +155,11 @@ activemq-data/
 .venv
 env/
 venv/
+venv311/
 ENV/
 env.bak/
 venv.bak/
+.vscode/
 
 # Conda environments
 conda-meta/

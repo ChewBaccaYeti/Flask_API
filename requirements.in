@@ -1,0 +1,8 @@
+flask
+flask_sqlalchemy
+numpy
+psutil>=6.0.0
+pymysql
+python-dotenv
+isort
+black

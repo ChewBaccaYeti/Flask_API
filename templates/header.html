@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- future changes should try advice from here https://stackoverflow.com/questions/11447672/fix-wkhtmltopdf-headers-clipping-content -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <style>
+        div.header {
+            background: url(https://s3.amazonaws.com/eai-static.enflux.com/EAI-logo-background.png) no-repeat 10px 50%;
+            background-size: contain;
+            width: 100%;
+            background-color: #4c1c4b;
+            color: white;
+            height: 50px;
+            padding: 0 0 0 50px;
+            line-height: 50px;
+        }
+        div.header_text {
+            letter-spacing: 1.1px;
+            font-size: 22px;
+            font-family: Arial, sans-serif;
+            margin-left: 40px;
+        }
+        div.empty_padding {
+            height: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="empty_padding"></div>
+    <div class='header'>Hello {{ username }}!</div>
+    <div class="empty_padding"></div>
+</body>
+</html>
