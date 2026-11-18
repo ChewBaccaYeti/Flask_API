@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: Flask API
+  version: 1.0.0
+  description: CRUD API
+servers:
+  - url: http://127.0.0.1:5000
+paths:
+  /:
+    get:
+      summary: Health/welcome
+      responses:
+        '200':
+          description: Welcome message
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /employees:
+    get:
+      summary: List all employees
+      responses:
+        '200':
+          description: Array of employees
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+    post:
+      summary: Create an employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeInput'
+      responses:
+        '201':
+          description: Created employee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+  /employees/{employee_id}:
+    parameters:
+      - name: employee_id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Get employee by id
+      responses:
+        '200':
+          description: Employee found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          description: Not found
+    put:
+      summary: Update employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeInput'
+      responses:
+        '200':
+          description: Updated employee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          description: Not found
+    delete:
+      summary: Delete employee
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '404':
+          description: Not found
+components:
+  schemas:
+    Employee:
+      type: object
+      properties:
+        employee_id:
+          type: integer
+        first_name:
+          type: string
+        last_name:
+          type: string
+        email:
+          type: string
+        telephone:
+          type: string
+        hire_date:
+          type: string
+          format: date-time
+        hourly_pay:
+          type: number
+        job:
+          type: string
+    EmployeeInput:
+      type: object
+      required: [first_name, last_name, email, telephone, hourly_pay, job]
+      properties:
+        first_name:
+          type: string
+          maxLength: 25
+        last_name:
+          type: string
+          maxLength: 25
+        email:
+          type: string
+          maxLength: 25
+        telephone:
+          type: string
+          maxLength: 25
+        hourly_pay:
+          type: number
+        job:
+          type: string
+          maxLength: 25

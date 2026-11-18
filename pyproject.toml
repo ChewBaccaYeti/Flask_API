@@ -8,6 +8,7 @@ dependencies = [
     "flask-sqlalchemy",
     "pymysql",
     "python-dotenv",
+    "marshmallow",
 ]
 
 [tool.ruff]

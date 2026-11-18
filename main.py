@@ -76,7 +76,7 @@ class Customer(db.Model):
     customer_id = db.Column(db.Integer, primary_key=True)
     first_name = db.Column(db.String(50), nullable=False)
     last_name = db.Column(db.String(50), nullable=False)
-    referral_id = db.Column(db.Integer, nullable=False, unique_key=True)
+    referral_id = db.Column(db.Integer, nullable=False)
     email = db.Column(db.String(50), nullable=False)
 
     def __init__(
@@ -114,7 +114,7 @@ def home():
 
 
 # employees
-@app.route("/employees", methods=["GET"])
+@app.route("/employees/", methods=["GET"])
 def get_employees():
     employees = Employee.query.all()
     return jsonify([employee.to_dict() for employee in employees])
@@ -181,7 +181,7 @@ def delete_employee(employee_id):
 
 
 # customers
-@app.route("/customers", methods=["GET"])
+@app.route("/customers/", methods=["GET"])
 def get_customers():
     customers = Customer.query.all()
     return jsonify([customer.to_dict() for customer in customers])

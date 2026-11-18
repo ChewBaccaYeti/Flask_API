@@ -29,6 +29,8 @@ markupsafe==3.0.4
     #   flask
     #   jinja2
     #   werkzeug
+marshmallow==4.4.0
+    # via -r requirements.in
 mypy-extensions==1.2.0
     # via
     #   black
