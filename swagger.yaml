@@ -123,18 +123,18 @@ components:
       properties:
         first_name:
           type: string
-          maxLength: 25
+          maxLength: 50
         last_name:
           type: string
-          maxLength: 25
+          maxLength: 50
         email:
           type: string
-          maxLength: 25
+          maxLength: 50
         telephone:
           type: string
-          maxLength: 25
+          maxLength: 50
         hourly_pay:
           type: number
         job:
           type: string
-          maxLength: 25
+          maxLength: 50

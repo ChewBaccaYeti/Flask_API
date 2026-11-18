@@ -64,7 +64,7 @@ class Employee(db.Model):
             "last_name": self.last_name,
             "email": self.email,
             "telephone": self.telephone,
-            "hire_date": self.hire_date,
+            "hire_date": self.hire_date.isoformat() if self.hire_date else None,
             "hourly_pay": self.hourly_pay,
             "job": self.job,
         }
@@ -224,7 +224,7 @@ def update_customer(customer_id):
         customer.referral_id = data.get("referral_id", customer.referral_id)
         customer.email = data.get("email", customer.email)
 
-        db.session().commit()
+        db.session.commit()
 
         return jsonify(customer.to_dict())
     else:
@@ -241,6 +241,10 @@ def delete_customer(customer_id):
         return jsonify({"message": "Customer was deleted."})
     else:
         return jsonify({"error": "Customer not found"}), 404
+
+
+for rule in app.url_map.iter_rules():
+    print(f"{rule.endpoint}: {rule.rule} {rule.methods}")
 
 
 if __name__ == "__main__":
