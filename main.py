@@ -3,9 +3,9 @@ from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
-from flask_sqlalchemy import SQLAlchemy  # ORM - Object Relational Mapping -> allow to connect to SQL DB
-
-# from src.api.models.Employee_model import Employee
+from flask_sqlalchemy import (
+    SQLAlchemy,
+)  # ORM - Object Relational Mapping -> allow to connect to SQL DB
 
 # Load environment variables from .env
 load_dotenv()
@@ -26,6 +26,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
 
 # creates DB instance
 db = SQLAlchemy(app)
+
 
 # Object
 class Employee(db.Model):
@@ -104,13 +105,14 @@ class Customer(db.Model):
             "email": self.email,
         }
 
+
 # create context & spin up DB
 with app.app_context():
     db.create_all()
 
 
 # create Routes
-@app.route("/")
+@app.route("/")  # decorator
 def home():
     return render_template("header.html", username="Venedykt")
 
