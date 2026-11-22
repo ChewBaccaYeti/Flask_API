@@ -24,21 +24,23 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
     f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 )
 
+# creates DB instance
 db = SQLAlchemy(app)
 
-
+# Object
 class Employee(db.Model):
     __tablename__ = "employees"
 
     employee_id = db.Column(db.Integer, primary_key=True)
-    first_name = db.Column(db.String(50), nullable=False)
-    last_name = db.Column(db.String(50), nullable=False)
-    email = db.Column(db.String(50), nullable=False)
-    telephone = db.Column(db.String(50), nullable=False)
+    first_name = db.Column(db.String(20), nullable=False)
+    last_name = db.Column(db.String(20), nullable=False)
+    email = db.Column(db.String(20), unique=True, nullable=False)
+    telephone = db.Column(db.String(20), unique=True, nullable=False)
     hire_date = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     hourly_pay = db.Column(db.Float, nullable=False)
-    job = db.Column(db.String(50), nullable=False)
+    job = db.Column(db.String(25), nullable=False)
 
+    # constructor
     def __init__(
         self,
         # employee_id: int,
@@ -74,10 +76,10 @@ class Customer(db.Model):
     __tablename__ = "customers"
 
     customer_id = db.Column(db.Integer, primary_key=True)
-    first_name = db.Column(db.String(50), nullable=False)
-    last_name = db.Column(db.String(50), nullable=False)
-    referral_id = db.Column(db.Integer, nullable=False)
-    email = db.Column(db.String(50), nullable=False)
+    first_name = db.Column(db.String(20), nullable=False)
+    last_name = db.Column(db.String(20), nullable=False)
+    referral_id = db.Column(db.Integer, unique=True, nullable=False)
+    email = db.Column(db.String(50), unique=True, nullable=False)
 
     def __init__(
         self,
@@ -102,7 +104,7 @@ class Customer(db.Model):
             "email": self.email,
         }
 
-
+# create context & spin up DB
 with app.app_context():
     db.create_all()
 
