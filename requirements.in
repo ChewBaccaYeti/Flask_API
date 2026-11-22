@@ -1,6 +1,7 @@
 black
 flask
 flask_sqlalchemy
+flask-cors
 isort
 marshmallow
 numpy

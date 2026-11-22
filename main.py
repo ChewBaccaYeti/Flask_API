@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
-from flask_sqlalchemy import SQLAlchemy  # ORM
+from flask_sqlalchemy import SQLAlchemy  # ORM - Object Relational Mapping -> allow to connect to SQL DB
 
 # from src.api.models.Employee_model import Employee
 

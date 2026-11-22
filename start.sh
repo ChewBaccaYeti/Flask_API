@@ -1,7 +1,5 @@
 #!/bin/bash
+: "set -euo pipefail "
 
-set -e
-
-source venv311/bin/activate
-
-python main.py
+: "virtual environment mounts itself silently on this script run"
+.venv/bin/python main.py
