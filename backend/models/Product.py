@@ -18,6 +18,7 @@ class Product(db.Model):
 
     def to_json(self):
         return {
+            "product_id": self.product_id,
             "product_name": self.product_name,
             "product_price": self.product_price,
         }
