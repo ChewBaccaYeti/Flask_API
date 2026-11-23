@@ -11,7 +11,7 @@ from models.Product import Product
 def get_products():
     products = Product.query.all()
     json_products = list(map(lambda x: x.to_json(), products))
-    return jsonify({"contacts": json_products}), 200
+    return jsonify({"products": json_products}), 200
 
 
 @app.route("/products/<int:product_id>", methods=["GET"])
