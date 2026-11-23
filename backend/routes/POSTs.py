@@ -13,10 +13,7 @@ def create_product():
     product_name = data.get("product_name")
     product_price = data.get("product_price")
     if not product_name or not product_price:
-        return (
-            jsonify({"message": "*NO PRODUCT DATA PROVIDED*"}),
-            400
-        )
+        return (jsonify({"message": "*NO PRODUCT DATA PROVIDED*"}), 400)
 
     new_product = Product(
         product_name=product_name,
@@ -28,7 +25,7 @@ def create_product():
     except Exception as err:
         return jsonify({"message": str(err)}), 400
 
-    return jsonify({"message": "*NEW PRODUCT CREATED*"},new_product.to_json()), 201
+    return jsonify({"message": "*NEW PRODUCT CREATED*"}, new_product.to_json()), 201
 
 
 @app.route("/employees", methods=["POST"])

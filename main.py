@@ -122,6 +122,8 @@ def home():
 def get_employees():
     employees = Employee.query.all()
     return jsonify([employee.to_dict() for employee in employees])
+    # json_products = list(map(lambda x: x.to_json(), products)) # same logic
+    # return jsonify({"contacts": json_products}), 200
 
 
 @app.route("/employees/<int:employee_id>", methods=["GET"])
@@ -189,6 +191,8 @@ def delete_employee(employee_id):
 def get_customers():
     customers = Customer.query.all()
     return jsonify([customer.to_dict() for customer in customers])
+    # json_products = list(map(lambda x: x.to_json(), products)) # same logic
+    # return jsonify({"contacts": json_products}), 200
 
 
 @app.route("/customers/<int:customer_id>", methods=["GET"])

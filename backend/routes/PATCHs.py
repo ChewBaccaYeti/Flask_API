@@ -1,9 +1,9 @@
 from flask import jsonify, request
 
 from backend.configs.config import app, db
-from backend.models.Product import Product
-from backend.models.Employee import Employee
 from backend.models.Customer import Customer
+from backend.models.Employee import Employee
+from backend.models.Product import Product
 
 
 @app.route("/update_product/<int:product_id>", methods=["PATCH"])
@@ -11,12 +11,12 @@ def update_product(product_id):
     product = Product.query.get(product_id)
     if not product:
         return ({"message": "*PRODUCT NOT FOUND*"}), 400
-    
+
     data = request.get_json()
     if product:
         product.product_name = data["product_name", product.product_name]
         product.product_price = data["product_price", product.product_price]
-    
+
         db.session.commit()
         return jsonify(product.to_json())
     else:

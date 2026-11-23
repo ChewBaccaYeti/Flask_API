@@ -1,21 +1,21 @@
 from flask import jsonify
 
 from backend.configs.config import app, db
-from backend.models.Product import Product
-from backend.models.Employee import Employee
 from backend.models.Customer import Customer
+from backend.models.Employee import Employee
+from backend.models.Product import Product
 
 
 @app.route("delete_product/<int:product_id>", methods=["DELETE"])
 def delete_product(product_id):
     product = Product.query.get(product_id)
-    
+
     if not product:
         return ({"message": "*PRODUCT NOT FOUND*"}), 400
-    
+
     db.session.delete(product)
     db.session.commit()
-    
+
     return jsonify({"message": "*PRODUCT DELETED*"}), 200
 
 
