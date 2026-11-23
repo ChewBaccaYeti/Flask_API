@@ -1,12 +1,12 @@
 from flask import jsonify
 
-from backend.configs.config import app, db
-from backend.models.Customer import Customer
-from backend.models.Employee import Employee
-from backend.models.Product import Product
+from configs.config import app, db
+from models.Customer import Customer
+from models.Employee import Employee
+from models.Product import Product
 
 
-@app.route("delete_product/<int:product_id>", methods=["DELETE"])
+@app.route("/delete_product/<int:product_id>", methods=["DELETE"])
 def delete_product(product_id):
     product = Product.query.get(product_id)
 
@@ -19,7 +19,7 @@ def delete_product(product_id):
     return jsonify({"message": "*PRODUCT DELETED*"}), 200
 
 
-@app.route("/employees/<int:employee_id>", methods=["DELETE"])
+@app.route("/delete_employee/<int:employee_id>", methods=["DELETE"])
 def delete_employee(employee_id):
     employee = Employee.query.get(employee_id)
     if employee:
@@ -31,7 +31,7 @@ def delete_employee(employee_id):
         return jsonify({"error": "Employee not found"}), 404
 
 
-@app.route("/customers/<int:customer_id>", methods=["DELETE"])
+@app.route("/delete_customer/<int:customer_id>", methods=["DELETE"])
 def delete_customer(customer_id):
     customer = Customer.query.get(customer_id)
     if customer:

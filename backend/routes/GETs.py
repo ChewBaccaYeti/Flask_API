@@ -1,9 +1,9 @@
 from flask import jsonify
 
-from backend.configs.config import app
-from backend.models.Customer import Customer
-from backend.models.Employee import Employee
-from backend.models.Product import Product
+from configs.config import app
+from models.Customer import Customer
+from models.Employee import Employee
+from models.Product import Product
 
 
 # products

@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask
@@ -8,7 +9,10 @@ from flask_sqlalchemy import SQLAlchemy
 # Load environment variables from .env
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    template_folder=Path(__file__).resolve().parents[2] / "templates",
+)
 CORS(app)
 
 # Database configuration

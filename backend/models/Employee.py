@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from backend.configs.config import db
+from configs.config import db
 
 
 class Employee(db.Model):

@@ -1,9 +1,9 @@
 from flask import jsonify, request
 
-from backend.configs.config import app, db
-from backend.models.Customer import Customer
-from backend.models.Employee import Employee
-from backend.models.Product import Product
+from configs.config import app, db
+from models.Customer import Customer
+from models.Employee import Employee
+from models.Product import Product
 
 
 @app.route("/update_product/<int:product_id>", methods=["PATCH"])
@@ -23,7 +23,7 @@ def update_product(product_id):
         return jsonify({"message": "*PRODUCT CHANGED*"}), 201
 
 
-@app.route("/employees/<int:employee_id>", methods=["PATCH"])
+@app.route("/update_employee/<int:employee_id>", methods=["PATCH"])
 def update_employee(employee_id):
     employee = Employee.query.get(employee_id)
     if not employee:
@@ -44,7 +44,7 @@ def update_employee(employee_id):
         return jsonify({"error": "Employee not found"}), 404
 
 
-@app.route("/customers/<int:customer_id>", methods=["PATCH"])
+@app.route("/update_customer/<int:customer_id>", methods=["PATCH"])
 def update_customer(customer_id):
     customer = Customer.query.get(customer_id)
     if not customer:

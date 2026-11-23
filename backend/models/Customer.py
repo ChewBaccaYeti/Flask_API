@@ -1,4 +1,4 @@
-from backend.configs.config import db
+from configs.config import db
 
 
 class Customer(db.Model):

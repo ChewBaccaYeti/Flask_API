@@ -1,9 +1,9 @@
 from flask import jsonify, request
 
-from backend.configs.config import app, db
-from backend.models.Customer import Customer
-from backend.models.Employee import Employee
-from backend.models.Product import Product
+from configs.config import app, db
+from models.Customer import Customer
+from models.Employee import Employee
+from models.Product import Product
 
 
 @app.route("/create_product", methods=["POST"])
@@ -28,7 +28,7 @@ def create_product():
     return jsonify({"message": "*NEW PRODUCT CREATED*"}, new_product.to_json()), 201
 
 
-@app.route("/employees", methods=["POST"])
+@app.route("/create_employee", methods=["POST"])
 def create_employee():
     data = request.get_json()
 
@@ -47,7 +47,7 @@ def create_employee():
     return jsonify(new_employee.to_dict()), 201
 
 
-@app.route("/customers", methods=["POST"])
+@app.route("/create_customer", methods=["POST"])
 def create_customer():
     data = request.get_json()
 
