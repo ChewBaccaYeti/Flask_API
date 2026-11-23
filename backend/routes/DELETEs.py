@@ -1,6 +1,5 @@
-from flask import jsonify
-
 from configs.config import app, db
+from flask import jsonify
 from models.Customer import Customer
 from models.Employee import Employee
 from models.Product import Product
@@ -28,7 +27,7 @@ def delete_employee(employee_id):
 
         return jsonify({"message": "Employee was deleted."}), 200
     else:
-        return jsonify({"error": "Employee not found"}), 404
+        return jsonify({"error": "Employee not found."}), 404
 
 
 @app.route("/delete_customer/<int:customer_id>", methods=["DELETE"])
@@ -40,4 +39,4 @@ def delete_customer(customer_id):
 
         return jsonify({"message": "Customer was deleted."})
     else:
-        return jsonify({"error": "Customer not found"}), 404
+        return jsonify({"error": "Customer not found."}), 404

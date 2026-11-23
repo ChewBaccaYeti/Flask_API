@@ -1,6 +1,5 @@
-from flask import jsonify, request
-
 from configs.config import app, db
+from flask import jsonify, request
 from models.Customer import Customer
 from models.Employee import Employee
 from models.Product import Product
@@ -37,7 +36,7 @@ def create_employee():
         last_name=data["last_name"],
         email=data["email"],
         telephone=data["telephone"],
-        hire_date = data["hire_date"],
+        hire_date=data["hire_date"],
         hourly_pay=data["hourly_pay"],
         job=data["job"],
     )

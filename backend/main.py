@@ -1,6 +1,5 @@
-from flask import jsonify, render_template, request
-
 from configs.config import app, db
+from flask import jsonify, render_template, request
 from models.Product import Product
 
 
