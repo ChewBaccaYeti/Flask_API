@@ -35,6 +35,7 @@ def update_employee(employee_id):
         employee.last_name = data.get("last_name", employee.last_name)
         employee.email = data.get("email", employee.email)
         employee.telephone = data.get("telephone", employee.telephone)
+        employee.hire_date = data.get("hire_date", employee.hire_date),
         employee.hourly_pay = data.get("hourly_pay", employee.hourly_pay)
         employee.job = data.get("job", employee.job)
 

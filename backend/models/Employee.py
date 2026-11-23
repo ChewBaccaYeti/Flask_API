@@ -23,6 +23,7 @@ class Employee(db.Model):
         last_name: str,
         email: str,
         telephone: str,
+        hire_date: datetime,
         hourly_pay: float,
         job: str,
     ):
@@ -31,6 +32,7 @@ class Employee(db.Model):
         self.last_name = last_name
         self.email = email
         self.telephone = telephone
+        self.hire_date = hire_date
         self.hourly_pay = hourly_pay
         self.job = job
 

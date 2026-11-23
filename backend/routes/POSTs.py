@@ -37,6 +37,7 @@ def create_employee():
         last_name=data["last_name"],
         email=data["email"],
         telephone=data["telephone"],
+        hire_date = data["hire_date"],
         hourly_pay=data["hourly_pay"],
         job=data["job"],
     )
