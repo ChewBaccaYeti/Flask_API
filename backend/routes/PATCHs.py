@@ -3,25 +3,10 @@ from flask import jsonify, request
 from models.Customer import Customer
 from models.Employee import Employee
 from models.Product import Product
+from models.Transaction import Transaction
 
 
-@app.route("/update_product/<int:product_id>", methods=["PATCH"])
-def update_product(product_id):
-    product = Product.query.get(product_id)
-    if not product:
-        return ({"message": "*PRODUCT NOT FOUND*"}), 400
-
-    data = request.get_json()
-    if product:
-        product.product_name = data["product_name", product.product_name]
-        product.product_price = data["product_price", product.product_price]
-
-        db.session.commit()
-        return jsonify(product.to_json())
-    else:
-        return jsonify({"message": "*PRODUCT CHANGED*"}), 201
-
-
+# employees
 @app.route("/update_employee/<int:employee_id>", methods=["PATCH"])
 def update_employee(employee_id):
     employee = Employee.query.get(employee_id)
@@ -44,6 +29,7 @@ def update_employee(employee_id):
         return jsonify({"error": "Employee not found"}), 404
 
 
+# customers
 @app.route("/update_customer/<int:customer_id>", methods=["PATCH"])
 def update_customer(customer_id):
     customer = Customer.query.get(customer_id)
@@ -61,3 +47,40 @@ def update_customer(customer_id):
         return jsonify(customer.to_dict())
     else:
         return jsonify({"error": "Customer not found"}), 404
+
+
+# products
+@app.route("/update_product/<int:product_id>", methods=["PATCH"])
+def update_product(product_id):
+    product = Product.query.get(product_id)
+    if not product:
+        return ({"message": "*PRODUCT NOT FOUND*"}), 400
+
+    data = request.get_json()
+    if product:
+        product.product_name = data["product_name", product.product_name]
+        product.product_price = data["product_price", product.product_price]
+
+        db.session.commit()
+        return jsonify(product.to_json())
+    else:
+        return jsonify({"message": "*PRODUCT CHANGED*"}), 201
+
+
+# transactions
+@app.route("/update_transaction/<int:transaction_id>", methods=["PATCH"])
+def update_transaction(transaction_id):
+    transaction = Transaction.query.get(transaction_id)
+    if not transaction:
+        return ({"message": "*TRANSACTION NOT FOUND*"}), 400
+
+    data = request.get_json()
+    if transaction:
+        transaction.amount = data["amount", transaction.amount]
+        transaction.date = data["date", transaction.date]
+        transaction.customer_id = data["customer_id", transaction.customer_id]
+
+        db.session.commit()
+        return jsonify(transaction.to_json())
+    else:
+        return jsonify({"message": "*TRANSACTION CHANGED*"}), 201
