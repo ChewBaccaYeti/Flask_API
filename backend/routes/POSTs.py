@@ -6,19 +6,29 @@ from backend.models.Employee import Employee
 from backend.models.Product import Product
 
 
-@app.route("/products", methods=["POST"])
+@app.route("/create_product", methods=["POST"])
 def create_product():
     data = request.get_json()
 
+    product_name = data.get("product_name")
+    product_price = data.get("product_price")
+    if not product_name or not product_price:
+        return (
+            jsonify({"message": "*NO PRODUCT DATA PROVIDED*"}),
+            400
+        )
+
     new_product = Product(
-        product_name=data["first_name"],
-        product_price=data["last_name"],
+        product_name=product_name,
+        product_price=product_price,
     )
+    try:
+        db.session.add(new_product)
+        db.session.commit()
+    except Exception as err:
+        return jsonify({"message": str(err)}), 400
 
-    db.session.add(new_product)
-    db.session.commit()
-
-    return jsonify(new_product.to_json()), 201
+    return jsonify({"message": "*NEW PRODUCT CREATED*"},new_product.to_json()), 201
 
 
 @app.route("/employees", methods=["POST"])

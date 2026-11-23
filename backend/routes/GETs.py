@@ -10,7 +10,8 @@ from backend.models.Product import Product
 @app.route("/products", methods=["GET"])
 def get_products():
     products = Product.query.all()
-    return jsonify([product.to_json() for product in products])
+    json_products = list(map(lambda x: x.to_json(), products))
+    return jsonify({"contacts": json_products}), 200
 
 
 @app.route("/products/<int:product_id>", methods=["GET"])
