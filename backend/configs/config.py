@@ -4,7 +4,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask
 from flask_cors import CORS
-from flask_sqlalchemy import SQLAlchemy # ORM - Object Relational Mapping -> allow to connect to SQL DB
+from flask_sqlalchemy import (
+    SQLAlchemy,
+)  # ORM - Object Relational Mapping -> allow to connect to SQL DB
 
 # Load environment variables from .env
 load_dotenv()
