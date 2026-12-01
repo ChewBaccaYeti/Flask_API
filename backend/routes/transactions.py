@@ -1,18 +1,20 @@
-from configs.config import app, db
-from flask import jsonify, request
+from configs.config import db
+from flask import Blueprint, jsonify, request
 from models.Customer import Customer
 from models.Transaction import Transaction
 
+transactions_bp = Blueprint("transactions", __name__)
+
 
 # transactions
-@app.route("/transactions", methods=["GET"])
+@transactions_bp.route("/transactions", methods=["GET"])
 def get_transactions():
     transactions = Transaction.query.all()
     json_transactions = list(map(lambda tran: tran.to_json(), transactions))
     return jsonify({"transactions": json_transactions}), 200
 
 
-@app.route("/transactions/<int:transaction_id>", methods=["GET"])
+@transactions_bp.route("/transactions/<int:transaction_id>", methods=["GET"])
 def get_transaction(transaction_id):
     transaction = Transaction.query.get(
         transaction_id
@@ -23,7 +25,7 @@ def get_transaction(transaction_id):
         return jsonify({"error": "Transaction not found"}), 404
 
 
-@app.route("/create_transaction", methods=["POST"])
+@transactions_bp.route("/create_transaction", methods=["POST"])
 def create_transaction():
     data = request.get_json()
 
@@ -53,7 +55,7 @@ def create_transaction():
     )
 
 
-@app.route("/update_transaction/<int:transaction_id>", methods=["PATCH"])
+@transactions_bp.route("/update_transaction/<int:transaction_id>", methods=["PATCH"])
 def update_transaction(transaction_id):
     transaction = Transaction.query.get(transaction_id)
     if not transaction:
@@ -71,7 +73,7 @@ def update_transaction(transaction_id):
         return jsonify({"message": "*TRANSACTION CHANGED*"}), 201
 
 
-@app.route("/delete_transaction/<int:transaction_id>", methods=["DELETE"])
+@transactions_bp.route("/delete_transaction/<int:transaction_id>", methods=["DELETE"])
 def delete_transaction(transaction_id):
     transaction = Transaction.query.get(transaction_id)
 

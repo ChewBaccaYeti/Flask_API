@@ -1,7 +1,5 @@
-import os
 from datetime import datetime, timezone
 
-from dotenv import load_dotenv
 from flask import jsonify, render_template, request
 
 from backend.configs.config import app, db

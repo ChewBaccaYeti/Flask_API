@@ -1,16 +1,18 @@
-from configs.config import app, db
-from flask import jsonify, request
+from configs.config import db
+from flask import Blueprint, jsonify, request
 from models.Employee import Employee
+
+employees_bp = Blueprint("employees", __name__)
 
 
 # employees
-@app.route("/employees", methods=["GET"])
+@employees_bp.route("/employees", methods=["GET"])
 def get_employees():
     employees = Employee.query.all()
     return jsonify([employee.to_dict() for employee in employees]), 200
 
 
-@app.route("/employees/<int:employee_id>", methods=["GET"])
+@employees_bp.route("/employees/<int:employee_id>", methods=["GET"])
 def get_employee(employee_id):
     employee = Employee.query.get(employee_id)
     if employee:
@@ -19,7 +21,7 @@ def get_employee(employee_id):
         return jsonify({"error": "Employee not found"}), 404
 
 
-@app.route("/create_employee", methods=["POST"])
+@employees_bp.route("/create_employee", methods=["POST"])
 def create_employee():
     data = request.get_json()
 
@@ -39,7 +41,7 @@ def create_employee():
     return jsonify(new_employee.to_dict()), 201
 
 
-@app.route("/update_employee/<int:employee_id>", methods=["PATCH"])
+@employees_bp.route("/update_employee/<int:employee_id>", methods=["PATCH"])
 def update_employee(employee_id):
     employee = Employee.query.get(employee_id)
     if not employee:
@@ -61,7 +63,7 @@ def update_employee(employee_id):
         return jsonify({"error": "Employee not found"}), 404
 
 
-@app.route("/delete_employee/<int:employee_id>", methods=["DELETE"])
+@employees_bp.route("/delete_employee/<int:employee_id>", methods=["DELETE"])
 def delete_employee(employee_id):
     employee = Employee.query.get(employee_id)
     if employee:

@@ -1,16 +1,18 @@
-from configs.config import app, db
-from flask import jsonify, request
+from configs.config import db
+from flask import Blueprint, jsonify, request
 from models.Customer import Customer
+
+customers_bp = Blueprint("customers", __name__)
 
 
 # customers
-@app.route("/customers", methods=["GET"])
+@customers_bp.route("/customers", methods=["GET"])
 def get_customers():
     customers = Customer.query.all()
     return jsonify([customer.to_dict() for customer in customers]), 200
 
 
-@app.route("/customers/<int:customer_id>", methods=["GET"])
+@customers_bp.route("/customers/<int:customer_id>", methods=["GET"])
 def get_customer(customer_id):
     customer = Customer.query.get(customer_id)
     if customer:
@@ -19,7 +21,7 @@ def get_customer(customer_id):
         return jsonify({"error": "Customer not found"}), 404
 
 
-@app.route("/create_customer", methods=["POST"])
+@customers_bp.route("/create_customer", methods=["POST"])
 def create_customer():
     data = request.get_json()
 
@@ -36,7 +38,7 @@ def create_customer():
     return jsonify(new_customer.to_dict()), 201
 
 
-@app.route("/update_customer/<int:customer_id>", methods=["PATCH"])
+@customers_bp.route("/update_customer/<int:customer_id>", methods=["PATCH"])
 def update_customer(customer_id):
     customer = Customer.query.get(customer_id)
     if not customer:
@@ -55,7 +57,7 @@ def update_customer(customer_id):
         return jsonify({"error": "Customer not found"}), 404
 
 
-@app.route("/delete_customer/<int:customer_id>", methods=["DELETE"])
+@customers_bp.route("/delete_customer/<int:customer_id>", methods=["DELETE"])
 def delete_customer(customer_id):
     customer = Customer.query.get(customer_id)
     if customer:

@@ -1,9 +1,14 @@
 from configs.config import app, db
 from flask import render_template
+from routes.customers import customers_bp
+from routes.employees import employees_bp
 from routes.products import products_bp
+from routes.transactions import transactions_bp
 
-
+app.register_blueprint(customers_bp)
+app.register_blueprint(employees_bp)
 app.register_blueprint(products_bp)
+app.register_blueprint(transactions_bp)
 
 
 @app.route("/")
