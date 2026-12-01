@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 
 from configs.config import db
+from sqlalchemy import ForeignKey
 
 
 class Transaction(db.Model):
@@ -11,7 +12,9 @@ class Transaction(db.Model):
     date = db.Column(
         db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc)
     )
-    customer_id = db.Column(db.Integer, foreign_key=True)  # check for FK
+    customer_id = db.Column(
+        db.Integer, ForeignKey("customers.customer_id"), nullable=True
+    )
 
     # constructor
     def __init__(
