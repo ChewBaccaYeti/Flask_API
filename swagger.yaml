@@ -2,35 +2,52 @@ openapi: 3.0.3
 info:
   title: Flask API
   version: 1.0.0
-  description: CRUD API
+  description: API for managing employees, customers, products, and transactions.
 servers:
   - url: http://127.0.0.1:5000
+    description: Local development server
 paths:
   /:
     get:
-      summary: Health/welcome
+      summary: Render the home page
+      description: Returns the HTML page rendered from header.html.
       responses:
         '200':
-          description: Welcome message
+          description: HTML home page
           content:
-            application/json:
+            text/html:
               schema:
-                type: object
-                properties:
-                  message:
-                    type: string
+                type: string
+
   /employees:
     get:
-      summary: List all employees
+      summary: List employees
       responses:
         '200':
-          description: Array of employees
+          description: Employee list
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/Employee'
+
+  /employees/{employee_id}:
+    parameters:
+      - $ref: '#/components/parameters/EmployeeId'
+    get:
+      summary: Get an employee
+      responses:
+        '200':
+          description: Employee found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /create_employee:
     post:
       summary: Create an employee
       requestBody:
@@ -41,37 +58,23 @@ paths:
               $ref: '#/components/schemas/EmployeeInput'
       responses:
         '201':
-          description: Created employee
+          description: Employee created
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Employee'
-  /employees/{employee_id}:
+
+  /update_employee/{employee_id}:
     parameters:
-      - name: employee_id
-        in: path
-        required: true
-        schema:
-          type: integer
-    get:
-      summary: Get employee by id
-      responses:
-        '200':
-          description: Employee found
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Employee'
-        '404':
-          description: Not found
-    put:
-      summary: Update employee
+      - $ref: '#/components/parameters/EmployeeId'
+    patch:
+      summary: Update an employee
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmployeeInput'
+              $ref: '#/components/schemas/EmployeePatch'
       responses:
         '200':
           description: Updated employee
@@ -79,24 +82,339 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Employee'
-        '404':
-          description: Not found
+        '400':
+          $ref: '#/components/responses/NotFoundMessage'
+
+  /delete_employee/{employee_id}:
+    parameters:
+      - $ref: '#/components/parameters/EmployeeId'
     delete:
-      summary: Delete employee
+      summary: Delete an employee
       responses:
         '200':
-          description: Deleted
+          $ref: '#/components/responses/Deleted'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /customers:
+    get:
+      summary: List customers
+      responses:
+        '200':
+          description: Customer list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+
+  /customers/{customer_id}:
+    parameters:
+      - $ref: '#/components/parameters/CustomerId'
+    get:
+      summary: Get a customer
+      responses:
+        '200':
+          description: Customer found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /create_customer:
+    post:
+      summary: Create a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerInput'
+      responses:
+        '201':
+          description: Customer created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+
+  /update_customer/{customer_id}:
+    parameters:
+      - $ref: '#/components/parameters/CustomerId'
+    patch:
+      summary: Partially update a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerPatch'
+      responses:
+        '200':
+          description: Updated customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          $ref: '#/components/responses/NotFoundMessage'
+
+  /delete_customer/{customer_id}:
+    parameters:
+      - $ref: '#/components/parameters/CustomerId'
+    delete:
+      summary: Delete a customer
+      responses:
+        '200':
+          $ref: '#/components/responses/Deleted'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /products:
+    get:
+      summary: List products
+      responses:
+        '200':
+          description: Product list
           content:
             application/json:
               schema:
                 type: object
+                required: [products]
                 properties:
-                  message:
-                    type: string
+                  products:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Product'
+
+  /products/{product_id}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    get:
+      summary: Get a product
+      responses:
+        '200':
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
         '404':
-          description: Not found
+          $ref: '#/components/responses/NotFound'
+
+  /create_product:
+    post:
+      summary: Create a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '201':
+          description: Product created. The current handler returns a two-item JSON array.
+          content:
+            application/json:
+              schema:
+                type: array
+                minItems: 2
+                maxItems: 2
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/Message'
+                    - $ref: '#/components/schemas/Product'
+        '400':
+          $ref: '#/components/responses/ErrorMessage'
+
+  /update_product/{product_id}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    patch:
+      summary: Partially update a product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductPatch'
+      responses:
+        '200':
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '401':
+          $ref: '#/components/responses/NotFoundMessage'
+
+  /delete_product/{product_id}:
+    parameters:
+      - $ref: '#/components/parameters/ProductId'
+    delete:
+      summary: Delete a product
+      responses:
+        '200':
+          $ref: '#/components/responses/Deleted'
+        '400':
+          $ref: '#/components/responses/NotFoundMessage'
+
+  /transactions:
+    get:
+      summary: List transactions
+      responses:
+        '200':
+          description: Transaction list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [transactions]
+                properties:
+                  transactions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Transaction'
+
+  /transactions/{transaction_id}:
+    parameters:
+      - $ref: '#/components/parameters/TransactionId'
+    get:
+      summary: Get a transaction
+      responses:
+        '200':
+          description: Transaction found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /create_transaction:
+    post:
+      summary: Create a transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionInput'
+      responses:
+        '201':
+          description: Transaction created. The current handler returns a two-item JSON array.
+          content:
+            application/json:
+              schema:
+                type: array
+                minItems: 2
+                maxItems: 2
+                items:
+                  oneOf:
+                    - $ref: '#/components/schemas/Message'
+                    - $ref: '#/components/schemas/Transaction'
+        '400':
+          $ref: '#/components/responses/ErrorMessage'
+        '404':
+          $ref: '#/components/responses/NotFoundMessage'
+
+  /update_transaction/{transaction_id}:
+    parameters:
+      - $ref: '#/components/parameters/TransactionId'
+    patch:
+      summary: Update a transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionPatch'
+      responses:
+        '200':
+          description: Updated transaction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '400':
+          $ref: '#/components/responses/NotFoundMessage'
+
+  /delete_transaction/{transaction_id}:
+    parameters:
+      - $ref: '#/components/parameters/TransactionId'
+    delete:
+      summary: Delete a transaction
+      responses:
+        '200':
+          $ref: '#/components/responses/Deleted'
+        '400':
+          $ref: '#/components/responses/NotFoundMessage'
+
 components:
+  parameters:
+    EmployeeId:
+      name: employee_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    CustomerId:
+      name: customer_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    ProductId:
+      name: product_id
+      in: path
+      required: true
+      schema:
+        type: integer
+    TransactionId:
+      name: transaction_id
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    ErrorMessage:
+      description: Request or database error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Message'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFoundMessage:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Message'
+    Deleted:
+      description: Resource deleted
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Message'
   schemas:
+    Message:
+      type: object
+      properties:
+        message:
+          type: string
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
     Employee:
       type: object
       properties:
@@ -113,28 +431,175 @@ components:
         hire_date:
           type: string
           format: date-time
+          nullable: true
         hourly_pay:
           type: number
         job:
           type: string
     EmployeeInput:
       type: object
-      required: [first_name, last_name, email, telephone, hourly_pay, job]
+      required: [first_name, last_name, email, telephone, hire_date, hourly_pay, job]
       properties:
         first_name:
           type: string
-          maxLength: 50
+          maxLength: 20
         last_name:
           type: string
-          maxLength: 50
+          maxLength: 20
         email:
           type: string
-          maxLength: 50
+          maxLength: 20
         telephone:
           type: string
-          maxLength: 50
+          maxLength: 20
+        hire_date:
+          type: string
+          format: date-time
         hourly_pay:
           type: number
         job:
           type: string
+          maxLength: 25
+    EmployeePatch:
+      type: object
+      minProperties: 1
+      properties:
+        first_name:
+          type: string
+          maxLength: 20
+        last_name:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          maxLength: 20
+        telephone:
+          type: string
+          maxLength: 20
+        hire_date:
+          type: string
+          format: date-time
+        hourly_pay:
+          type: number
+        job:
+          type: string
+          maxLength: 25
+    Customer:
+      type: object
+      properties:
+        customer_id:
+          type: integer
+        first_name:
+          type: string
+        last_name:
+          type: string
+        referral_id:
+          type: integer
+        email:
+          type: string
+    CustomerInput:
+      type: object
+      required: [first_name, last_name, referral_id, email]
+      properties:
+        first_name:
+          type: string
+          maxLength: 20
+        last_name:
+          type: string
+          maxLength: 20
+        referral_id:
+          type: integer
+        email:
+          type: string
+          format: email
           maxLength: 50
+    CustomerPatch:
+      type: object
+      minProperties: 1
+      properties:
+        first_name:
+          type: string
+          maxLength: 20
+        last_name:
+          type: string
+          maxLength: 20
+        referral_id:
+          type: integer
+        email:
+          type: string
+          format: email
+          maxLength: 50
+    Product:
+      type: object
+      properties:
+        product_id:
+          type: integer
+        product_name:
+          type: string
+          maxLength: 25
+        product_price:
+          type: number
+          format: float
+          nullable: true
+    ProductInput:
+      type: object
+      required: [product_name, product_price]
+      properties:
+        product_name:
+          type: string
+          maxLength: 25
+        product_price:
+          type: number
+          format: float
+    ProductPatch:
+      type: object
+      minProperties: 1
+      properties:
+        product_name:
+          type: string
+          maxLength: 25
+        product_price:
+          type: number
+          format: float
+          nullable: true
+    Transaction:
+      type: object
+      properties:
+        transaction_id:
+          type: integer
+        amount:
+          type: number
+          format: float
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        customer_id:
+          type: integer
+          nullable: true
+    TransactionInput:
+      type: object
+      required: [amount, date, customer_id]
+      properties:
+        amount:
+          type: number
+          format: float
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        customer_id:
+          type: integer
+    TransactionPatch:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: float
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        customer_id:
+          type: integer
+          nullable: true
